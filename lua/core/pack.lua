@@ -20,24 +20,22 @@ vim.pack.add({
   "https://github.com/lewis6991/gitsigns.nvim",
 })
 
-    local cmp = require('blink.cmp')
-    cmp.build():pwait()
-    cmp.setup({
-      keymap = { preset = "default" },
-      snippets = {
-        preset = "luasnip",
-      },
-      appearance = {
-        nerd_font_variant = "mono",
-      },
-      completion = {
-        documentation = {
-          auto_show = true,
-        },
-      },
-    })
-
-vim.cmd.colorscheme('stone-base')
+local cmp = require('blink.cmp')
+cmp.build():pwait()
+cmp.setup({
+  keymap = { preset = "default" },
+  snippets = {
+    preset = "luasnip",
+  },
+  appearance = {
+    nerd_font_variant = "mono",
+  },
+  completion = {
+    documentation = {
+      auto_show = true,
+    },
+  },
+})
 
 require("lualine").setup({
   options = {

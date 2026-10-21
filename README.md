@@ -16,7 +16,7 @@ nvim
 
 #### Arch Linux
  ```bash
-sudo pacman -S clang lua-language-server qt6-declarative npm
+sudo pacman -S clang lua-language-server qt6-declarative npm tree-sitter-cli
 ```
 
 #### Install Language Servers

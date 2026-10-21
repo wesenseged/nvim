@@ -65,7 +65,7 @@
       "src": "https://github.com/nvim-lua/plenary.nvim"
     },
     "stone.nvim": {
-      "rev": "dae3d66c5b28543f28c3399efaa23d7e2038b135",
+      "rev": "f43e5a8f92c954dfc5a611b05806580d4ff220de",
       "src": "https://github.com/wesenseged/stone.nvim"
     },
     "telescope-file-browser.nvim": {

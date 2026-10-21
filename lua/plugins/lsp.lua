@@ -5,6 +5,9 @@ require("luasnip.loaders.from_vscode").lazy_load()
 luasnip.filetype_extend("javascriptreact", { "html", "typescript" })
 luasnip.filetype_extend("typescriptreact", { "html", "typescript" })
 
+vim.lsp.on_type_formatting.enable()
+
+
 vim.diagnostic.config({
   virtual_text = { prefix = "●", spacing = 2, source = "if_many" },
   signs = {
@@ -19,6 +22,26 @@ vim.diagnostic.config({
   update_in_insert = false,
   severity_sort = true,
 })
+
+
+
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+
+    if client and client.server_capabilities.inlayHintProvider then
+      vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+    end
+
+    local opts = { buffer = args.buf }
+    vim.keymap.set("n", ";d", vim.lsp.buf.definition, opts)
+    vim.keymap.set("n", "gd", vim.lsp.buf.declaration, opts)
+    vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, opts)
+    vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+  end,
+})
+
+
 
 vim.lsp.config("lua_ls", {
   settings = {
@@ -43,6 +66,16 @@ vim.lsp.config("vtsls", {
     client.server_capabilities.documentFormattingProvider = false
   end,
   filetypes = { "typescript", "javascript", "typescriptreact", "javascriptreact" },
+})
+
+vim.lsp.config("zig", {
+  settings = {
+    zls = {
+      enable_inlay_hints = true,
+      inlay_hints_show_builtin = true,
+      inlay_hints_exclude_single_argument = false,
+    },
+  },
 })
 
 vim.lsp.enable({

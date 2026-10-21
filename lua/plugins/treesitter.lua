@@ -10,9 +10,9 @@ require("nvim-ts-autotag").setup({
     "yaml",
     "bash",
     "vim",
-    "zig"
+    "zig",
+    "cpp"
   },
   highlight = { enable = true },
   indent = { enable = true },
 })
-

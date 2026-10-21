@@ -1,5 +1,5 @@
 require("stone").setup({
-  variant = "base", -- "base" | "dark" | "light"
+  variant = "dark", -- "base" | "dark" | "light"
   transparent_background = false,
   styles = {
     comments = { "italic" },
@@ -7,5 +7,11 @@ require("stone").setup({
   },
   integrations = {
     telescope = true,
+  },
+})
+
+require("lualine").setup({
+  options = {
+    theme = "auto",
   },
 })
