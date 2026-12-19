@@ -16,21 +16,9 @@ nvim
 
 #### Arch Linux
  ```bash
-sudo pacman -S clang lua-language-server qt6-declarative npm tree-sitter-cli
+sudo pacman -S clang qt6-declarative npm
 ```
-
-#### Install Language Servers
-```bash
-npm install -g \
-@vtsls/language-server \
-typescript \
-typescript-language-server \
-@tailwindcss/language-server \
-vscode-langservers-extracted \
-@biomejs/biome
-```
-
-#### Install ZLS
+#### manual zls
 ```bash
 git clone https://github.com/zigtools/zls.git
 cd zls

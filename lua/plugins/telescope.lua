@@ -1,6 +1,5 @@
 local telescope = require("telescope")
 local actions = require("telescope.actions")
-local fb_actions = require("telescope").extensions.file_browser.actions
 local previewers = require("telescope.previewers")
 local Job = require("plenary.job")
 
@@ -30,36 +29,4 @@ telescope.setup({
       n = {}
     },
   },
-  extensions = {
-    file_browser = {
-      theme = "dropdown",
-      hijack_netrw = true,
-      mappings = {
-        ["n"] = {
-          ["N"] = fb_actions.create,
-          ["h"] = fb_actions.goto_parent_dir,
-          ["/"] = function()
-            vim.cmd("startinsert")
-          end,
-          ["<C-u>"] = function(prompt_bufnr)
-            for i = 1, 10 do
-              _ = i
-              actions.move_selection_previous(prompt_bufnr)
-            end
-          end,
-          ["<C-d>"] = function(prompt_bufnr)
-            for i = 1, 10 do
-              _ = i
-              actions.move_selection_next(prompt_bufnr)
-            end
-          end,
-          ["<PageUp>"] = actions.preview_scrolling_up,
-          ["<PageDown>"] = actions.preview_scrolling_down,
-        },
-      },
-    },
-  },
 })
-
--- Load extensions
-telescope.load_extension("file_browser")

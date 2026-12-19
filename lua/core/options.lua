@@ -1,5 +1,12 @@
 local opt = vim.opt
 
+-- Set leader to <Space>
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
+-- Mouse
+opt.mouse = ""
+
 -- Line numbers
 opt.number = true
 opt.relativenumber = true
@@ -39,3 +46,35 @@ opt.iskeyword:append("-")
 
 -- Disable swapfile
 opt.swapfile = false
+
+-- Statusline
+local function status_diagnostics()
+	local errors = #vim.diagnostic.get(0, {
+		severity = vim.diagnostic.severity.ERROR,
+	})
+
+	local warnings = #vim.diagnostic.get(0, {
+		severity = vim.diagnostic.severity.WARN,
+	})
+
+	return string.format("%%#DiagnosticError# (x) %d  %%#DiagnosticWarn# (!) %d %%#StatusLine#", errors, warnings)
+end
+
+_G.status_diagnostics = status_diagnostics
+
+vim.opt.laststatus = 3
+
+vim.opt.statusline = table.concat({
+	" %f %m",
+	"%=",
+	"%{get(b:, 'gitsigns_head', '')} ",
+	"%{%v:lua.status_diagnostics()%}",
+	" | %y | %l:%c ",
+})
+
+-- disable all providers and warnings
+vim.g.loaded_node_provider = 0
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_ruby_provider = 0
+vim.g.loaded_python3_provider = 0

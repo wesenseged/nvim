@@ -1,24 +1,21 @@
 local keymap = vim.keymap
 
--- Lazy
-keymap.set("n", "<leader>l", ":Lazy<CR>", { desc = "Lazy" })
-
--- Remap window navigation to <C-h>, <C-j>, <C-k>, and <C-l>
-vim.api.nvim_set_keymap('n', '<C-h>', '<C-w>h', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<C-j>', '<C-w>j', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<C-k>', '<C-w>k', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<C-l>', '<C-w>l', { noremap = true, silent = true })
-
+-- Remap window navigation to <\-h>, <\-j>, <\-k>, and <\-l>
+vim.api.nvim_set_keymap("n", "sh", "<C-w>h", { noremap = true, silent = true, desc = "Focus on left Split" })
+vim.api.nvim_set_keymap("n", "sj", "<C-w>j", { noremap = true, silent = true, desc = "Focus on bottom Split" })
+vim.api.nvim_set_keymap("n", "sk", "<C-w>k", { noremap = true, silent = true, desc = "Focus on top Split" })
+vim.api.nvim_set_keymap("n", "sl", "<C-w>l", { noremap = true, silent = true, desc = "Focus on right Split" })
 
 -- General keymaps
-keymap.set("n", "<leader>nh", ":nohl<CR>", { desc = "Clear search highlights" })
 keymap.set("n", "x", '"_x', { desc = "Delete single character without copying into register" })
+keymap.set("n", "<C-a>", "gg<S-v>G", { desc = "Select all" })
+keymap.set("n", "dw", 'vb"_d', { desc = "Delete word without yank" })
 
 -- Window management
-keymap.set("n", "<leader>sv", "<C-w>v", { desc = "Split window vertically" })
-keymap.set("n", "<leader>sh", "<C-w>s", { desc = "Split window horizontally" })
-keymap.set("n", "<leader>se", "<C-w>=", { desc = "Make splits equal size" })
-keymap.set("n", "<leader>sx", ":close<CR>", { desc = "Close current split" })
+keymap.set("n", "sv", "<C-w>v", { desc = "Split window vertically" })
+keymap.set("n", "ss", "<C-w>s", { desc = "Split window horizontally" })
+keymap.set("n", "se", "<C-w>=", { desc = "Make splits equal size" })
+keymap.set("n", "sc", ":close<CR>", { desc = "Close current split" })
 
 -- Tab navigation and control
 vim.keymap.set("n", "<Tab>", ":BufferLineCycleNext<CR>", { silent = true, desc = "Go to next buffer" })
@@ -45,21 +42,10 @@ keymap.set("n", ";t", "<cmd>Telescope colorscheme<cr>", { desc = "Colorscheme br
 keymap.set("n", ";w", "<cmd>Telescope grep_string<cr>", { desc = "Find string under cursor in cwd" })
 keymap.set("n", ";k", "<cmd>Telescope keymaps<cr>", { desc = "List all keymaps" })
 keymap.set("n", ";a", "<cmd>Telescope buffers<cr>", { desc = "List of active buffers" })
-keymap.set("n", ";s", function()
-  local function telescope_buffer_dir()
-    return vim.fn.expand("%:p:h")
-  end
 
-  require("telescope").extensions.file_browser.file_browser({
-    path = "%:p:h",
-    cwd = telescope_buffer_dir(),
-    respect_gitignore = false,
-    hidden = true,
-    grouped = true,
-    previewer = false,
-    initial_mode = "normal",
-    layout_config = { height = 40 },
-  })
-end, { desc = "Open File Browser with current buffer path" })
+-- File manager
+keymap.set("n", ";s", function()
+	require("oil").open_float()
+end, { desc = "Open Oil floating window" })
 
 -- Additional plugin keymaps will be added in their respective config files
