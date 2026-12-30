@@ -28,6 +28,10 @@
       "rev": "eb60cc7b94c46005237fd34170d76f3a089a90aa",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
+    "lspsaga.nvim": {
+      "rev": "40a544b669857855bf9d58cafffc69cd13e51efd",
+      "src": "https://github.com/nvimdev/lspsaga.nvim"
+    },
     "mason-lspconfig.nvim": {
       "rev": "761d376b5fbe6b21f659432ffadc1205c660176c",
       "src": "https://github.com/mason-org/mason-lspconfig.nvim"

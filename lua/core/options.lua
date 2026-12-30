@@ -47,6 +47,12 @@ opt.iskeyword:append("-")
 -- Disable swapfile
 opt.swapfile = false
 
+-- folding
+opt.foldmethod = "indent"
+opt.foldenable = true
+opt.foldlevel = 99
+opt.foldlevelstart = 99
+
 -- Statusline
 local function status_diagnostics()
 	local errors = #vim.diagnostic.get(0, {

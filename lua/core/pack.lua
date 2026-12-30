@@ -18,6 +18,7 @@ vim.pack.add({
 	"https://github.com/stevearc/oil.nvim",
 	"https://github.com/mason-org/mason.nvim",
 	"https://github.com/mason-org/mason-lspconfig.nvim",
+	"https://github.com/nvimdev/lspsaga.nvim",
 })
 
 require("plugins.stone")
@@ -29,4 +30,5 @@ require("plugins.treesitter")
 require("plugins.conform")
 require("plugins.telescope")
 require("plugins.git")
+require("plugins.lspsaga")
 require("bufferline").setup()
